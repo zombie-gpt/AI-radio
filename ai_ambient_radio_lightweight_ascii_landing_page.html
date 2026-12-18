@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI AMBIENT RADIO // ASCII BETA</title>
+    <!-- Ultra-lightweight inline CSS: zero external frameworks, fonts, or images -->
+    <style>
+        :root {
+            --bg: #0c0c0c;
+            --fg: #d4d4d4;
+            --accent: #33ff77;
+            --dim: #737373;
+            --border: #2e2e2e;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 13px;
+            line-height: 1.45;
+            margin: 0;
+            padding: 16px;
+        }
+        .wrap {
+            max-width: 72ch;
+            margin: 0 auto;
+        }
+        pre {
+            margin: 0;
+            overflow-x: auto;
+            white-space: pre;
+        }
+        .ascii-banner {
+            color: var(--accent);
+            font-size: 11px;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+        .box {
+            border: 1px solid var(--border);
+            padding: 12px;
+            margin: 14px 0;
+            background: #111111;
+        }
+        .accent { color: var(--accent); }
+        .dim { color: var(--dim); }
+        button {
+            background: #1a1a1a;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            font-family: inherit;
+            font-size: 12px;
+            padding: 6px 10px;
+            cursor: pointer;
+            margin-right: 6px;
+            margin-top: 6px;
+        }
+        button:hover {
+            background: var(--accent);
+            color: #000000;
+        }
+        input[type="range"] {
+            vertical-align: middle;
+            accent-color: var(--accent);
+            width: 120px;
+        }
+        .row {
+            margin: 6px 0;
+        }
+        footer {
+            color: var(--dim);
+            font-size: 11px;
+            margin-top: 20px;
+        }
+        @media (max-width: 480px) {
+            body { font-size: 12px; padding: 10px; }
+            .ascii-banner { font-size: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <!-- ASCII Art Header -->
+        <pre class="ascii-banner" aria-label="AI Ambient Radio">
+    ___    ____   ___    __  ______  ________   ________   ____  ___    ____  ________ 
+   /   |  /  _/  /   |  /  |/  / _ )/  _/ __/  /  _/_  /  / __ \/   |  / __ \/  _/ __ \
+  / /| |  / /   / /| | / /|_/ / __ |/ // _/   / /  / /  / /_/ / /| | / / / // // / / /
+ / ___ |_/ /   / ___ |/ /  / / /_/ / // /__ _/ /  / /  / _, _/ ___ |/ /_/ // // /_/ / 
+/_/  |_/___/  /_/  |_/_/  /_/_____/___/___//___/ /_/  /_/ |_/_/  |_/_____/___/\____/  
+        </pre>
+
+        <pre class="dim">======================================================================
+[:: ZOMBIEKANAPA ::]  BETA v0.1  //  PURE ASCII  //  ZERO DEPENDENCY
+======================================================================</pre>
+
+        <!-- ASCII Live Audio Player -->
+        <section class="box" aria-label="ASCII Live Audio Player">
+            <pre class="accent">+--[ LIVE STREAM PLAYER ]--------------------------------------------+</pre>
+            <div class="row">
+                STATUS : <span id="statusText">[ READY ]</span>
+                <span id="eqBar" class="accent"> [ . . . . . ]</span>
+            </div>
+            <div class="row">
+                FORMAT : 128 kbps MP3 | 44.1 kHz Stereo | Icecast
+            </div>
+            <div class="row">
+                MOUNT  : <span class="dim" id="streamUrlText">https://dinner-dod-allocation-chargers.trycloudflare.com/test.mp3</span>
+            </div>
+            <div class="row">
+                <button id="playBtn" type="button">[ &gt; PLAY ]</button>
+                <button id="muteBtn" type="button">[ MUTE: OFF ]</button>
+                <button id="copyBtn" type="button">[ COPY URL ]</button>
+            </div>
+            <div class="row">
+                VOL    : <input id="volSlider" type="range" min="0" max="1" step="0.05" value="0.8">
+                <span id="volText">80%</span>
+            </div>
+            <div class="row dim" id="msgLine">&gt; Press [ &gt; PLAY ] to connect to the live beta stream.</div>
+            <pre class="accent">+--------------------------------------------------------------------+</pre>
+
+            <!-- Native HTML5 Audio Element -->
+            <audio id="radioAudio" preload="none" crossorigin="anonymous">
+                <source src="https://dinner-dod-allocation-chargers.trycloudflare.com/test.mp3" type="audio/mpeg">
+            </audio>
+        </section>
+
+        <!-- ASCII Project Info -->
+        <section class="box" aria-label="About AI Ambient Radio">
+            <pre class="accent">+--[ ABOUT THIS BROADCAST ]------------------------------------------+</pre>
+            <pre>
+PROJECT : ZombieKanapa AI Ambient Radio (Beta Test)
+MODE    : AI-operated, narrated &amp; streamed live audio broadcast
+HOST    : Szymon Karpierz / ZombieKanapa
+
+[SIGNAL CHAIN]
+  Music/Ambience --&gt; FFmpeg Mix + Sidechain Ducking --&gt; MP3 (128k)
+                 --&gt; Icecast Server (/test.mp3) --&gt; Cloudflare Tunnel
+                 --&gt; Listener Browser (this page)
+
+[GENRES]
+  * Ambient        * Downtempo     * IDM
+  * Trip-Hop       * Nu-Jazz       * Atmospheric Soundscapes
+
+[ABOUT THIS PAGE]
+  This is an ultra-lightweight, pure ASCII landing page built
+  specifically for GitHub Pages. No frameworks, no tracking, no
+  heavy assets — just clean monospace text and a direct HTML5
+  audio player.
+
+  Host it by dropping this file into your repo as "index.html"
+  (or linking to it as "index-ascii.html").
+            </pre>
+            <pre class="accent">+--------------------------------------------------------------------+</pre>
+        </section>
+
+        <footer>
+            <pre>(c) 2026 Szymon Karpierz / ZombieKanapa // Experimental Beta Stream</pre>
+        </footer>
+    </main>
+
+    <!-- Minimal Vanilla JS Controller -->
+    <script>
+        (function () {
+            const STREAM_URL = 'https://dinner-dod-allocation-chargers.trycloudflare.com/test.mp3';
+
+            const audio = document.getElementById('radioAudio');
+            const playBtn = document.getElementById('playBtn');
+            const muteBtn = document.getElementById('muteBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const volSlider = document.getElementById('volSlider');
+            const volText = document.getElementById('volText');
+            const statusText = document.getElementById('statusText');
+            const eqBar = document.getElementById('eqBar');
+            const msgLine = document.getElementById('msgLine');
+
+            const EQ_FRAMES = [
+                ' [ . . . . . ]',
+                ' [ | . . | . ]',
+                ' [ : | : . | ]',
+                ' [ . : | : . ]',
+                ' [ | : . : | ]'
+            ];
+
+            let isPlaying = false;
+            let eqTimer = null;
+            let eqIndex = 0;
+
+            audio.volume = parseFloat(volSlider.value);
+
+            function startEq() {
+                if (eqTimer) return;
+                eqTimer = setInterval(function () {
+                    eqIndex = (eqIndex + 1) % EQ_FRAMES.length;
+                    eqBar.textContent = EQ_FRAMES[eqIndex];
+                }, 320);
+            }
+
+            function stopEq() {
+                if (eqTimer) {
+                    clearInterval(eqTimer);
+                    eqTimer = null;
+                }
+                eqBar.textContent = EQ_FRAMES[0];
+            }
+
+            playBtn.addEventListener('click', function () {
+                if (!isPlaying) {
+                    audio.src = STREAM_URL + '?_t=' + Date.now();
+                    statusText.textContent = '[ CONNECTING ]';
+                    msgLine.textContent = '> Connecting to Icecast mount...';
+                    audio.play().then(function () {
+                        isPlaying = true;
+                        playBtn.textContent = '[ ■ STOP ]';
+                        statusText.textContent = '[ LIVE ]';
+                        msgLine.textContent = '> Playing live beta transmission.';
+                        startEq();
+                    }).catch(function () {
+                        isPlaying = false;
+                        playBtn.textContent = '[ > PLAY ]';
+                        statusText.textContent = '[ OFFLINE ]';
+                        msgLine.textContent = '> Stream unreachable or offline. Try again later.';
+                        stopEq();
+                    });
+                } else {
+                    audio.pause();
+                    audio.removeAttribute('src');
+                    audio.load();
+                    isPlaying = false;
+                    playBtn.textContent = '[ > PLAY ]';
+                    statusText.textContent = '[ READY ]';
+                    msgLine.textContent = '> Playback stopped.';
+                    stopEq();
+                }
+            });
+
+            audio.addEventListener('waiting', function () {
+                if (isPlaying) {
+                    statusText.textContent = '[ BUFFERING ]';
+                }
+            });
+
+            audio.addEventListener('playing', function () {
+                statusText.textContent = '[ LIVE ]';
+            });
+
+            audio.addEventListener('error', function () {
+                if (isPlaying) {
+                    isPlaying = false;
+                    playBtn.textContent = '[ > PLAY ]';
+                    statusText.textContent = '[ OFFLINE ]';
+                    msgLine.textContent = '> Stream disconnected.';
+                    stopEq();
+                }
+            });
+
+            volSlider.addEventListener('input', function () {
+                audio.volume = parseFloat(volSlider.value);
+                volText.textContent = Math.round(audio.volume * 100) + '%';
+                if (audio.muted && audio.volume > 0) {
+                    audio.muted = false;
+                    muteBtn.textContent = '[ MUTE: OFF ]';
+                }
+            });
+
+            muteBtn.addEventListener('click', function () {
+                audio.muted = !audio.muted;
+                muteBtn.textContent = audio.muted ? '[ MUTE: ON ]' : '[ MUTE: OFF ]';
+            });
+
+            copyBtn.addEventListener('click', function () {
+                const tmp = document.createElement('input');
+                tmp.value = STREAM_URL;
+                document.body.appendChild(tmp);
+                tmp.select();
+                try {
+                    document.execCommand('copy');
+                    copyBtn.textContent = '[ COPIED! ]';
+                    setTimeout(function () {
+                        copyBtn.textContent = '[ COPY URL ]';
+                    }, 1500);
+                } catch (e) {
+                    copyBtn.textContent = '[ ERROR ]';
+                }
+                document.body.removeChild(tmp);
+            });
+        })();
+    </script>
+</body>
+</html>
